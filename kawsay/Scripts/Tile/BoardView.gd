@@ -27,8 +27,11 @@ const TILES_ATLAS: Texture2D = preload("res://Sprites/Prueba/TilesMap.png")
 const ATLAS_TILE_SIZE := Vector2(122, 142)
 const POWERUP_ICON_SIZE := 48.0
 
-const COLOR_GOLD := Color(0.96, 0.75, 0.28)
-const COLOR_TEXT := Color(0.85, 0.88, 0.95)
+const POWERUP_TOOLTIP_SCENE := preload("res://Scene/Game/UI/powerup_tooltip.tscn")
+const POWERUP_SLOT_SCENE := preload("res://Scene/Game/UI/powerup_slot.tscn")
+const POWERUP_ICON_SCENE := preload("res://Scene/Game/UI/powerup_icon.tscn")
+const CARD_HOVER_SCENE := preload("res://Scene/Game/UI/card_hover_info.tscn")
+const CARD_ROULETTE_SCENE := preload("res://Scene/Game/UI/card_roulette.tscn")
 
 const HEX_DIRECTIONS := [
 	TileSet.CELL_NEIGHBOR_RIGHT_SIDE,
@@ -55,15 +58,14 @@ var _highlight_tweens: Array[Tween] = []
 # --- Ruleta y carta del nivel ---
 var _selected_card_type: int = -1
 var _roulette_active: bool = true
-var _roulette_overlay: ColorRect = null
-var _hover_info_panel: PanelContainer = null
+var _hover_info_panel: CardInfoPanel = null
 
 # --- Powerups en el tablero ---
 var _powerup_cells: Dictionary = {}    # Vector2i -> tipo
 var _powerup_sprites: Dictionary = {}  # Vector2i -> Sprite2D
 var _powerup_tweens: Array[Tween] = []
 var _powerup_textures: Dictionary = {} # tipo -> AtlasTexture
-var _powerup_popup: PanelContainer = null
+var _powerup_popup: PowerupTooltip = null
 var _powerup_popup_tween: Tween = null
 var _hovered_board_cell: Vector2i = NO_CELL
 
@@ -101,6 +103,7 @@ var _drag_preview: TextureRect = null
 
 @onready var powerup_slots: HBoxContainer = $HUD/BottomCategoryBar/Margin/CategoriesHBox/PowerupsSection/Margin/VBox/SlotsHBox
 @onready var card_slot: Panel = $HUD/BottomCategoryBar/Margin/CategoriesHBox/CartasSection/Margin/VBox/SlotsHBox/Slot1
+@onready var card_texture: TextureRect = $HUD/BottomCategoryBar/Margin/CategoriesHBox/CartasSection/Margin/VBox/SlotsHBox/Slot1/CardTexture
 
 func _ready() -> void:
 	if GameGlobals.selected_level_config:
@@ -472,9 +475,7 @@ func _collect_powerup_at(coord: Vector2i, player_id: int) -> void:
 func _update_powerups_hud() -> void:
 	var slots := powerup_slots.get_children()
 	while slots.size() < _player_powerups.size():
-		var new_slot := Panel.new()
-		new_slot.custom_minimum_size = Vector2(50, 48)
-		new_slot.add_theme_stylebox_override("panel", UIHelpers.make_panel_style(Color(0.12, 0.12, 0.12, 0.8), Color(1, 1, 1, 0.6), 1))
+		var new_slot: Control = POWERUP_SLOT_SCENE.instantiate()
 		powerup_slots.add_child(new_slot)
 		slots.append(new_slot)
 
@@ -486,14 +487,8 @@ func _update_powerups_hud() -> void:
 			slot.add_child(_make_powerup_slot_icon(_player_powerups[i], i, slot))
 
 func _make_powerup_slot_icon(type: String, index: int, slot: Control) -> TextureRect:
-	var icon := TextureRect.new()
-	icon.name = "PowerupIcon"
+	var icon: TextureRect = POWERUP_ICON_SCENE.instantiate()
 	icon.texture = _get_powerup_texture(type)
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.set_anchors_preset(Control.PRESET_FULL_RECT)
-	icon.mouse_filter = Control.MOUSE_FILTER_STOP
-
 	icon.mouse_entered.connect(func():
 		_show_powerup_tooltip_at_pos(type, slot.get_global_transform_with_canvas().origin))
 	icon.mouse_exited.connect(_close_powerup_popup)
@@ -714,25 +709,9 @@ func _show_powerup_tooltip_at_pos(type: String, screen_pos: Vector2) -> void:
 	if is_instance_valid(_powerup_popup):
 		_powerup_popup.queue_free()
 
-	var details: Dictionary = GameContent.POWERUP_DETAILS[type]
-
-	_powerup_popup = PanelContainer.new()
-	_powerup_popup.name = "PowerupPopup"
-	_powerup_popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_powerup_popup.add_theme_stylebox_override("panel", UIHelpers.make_panel_style(Color(0.08, 0.08, 0.08, 0.85), Color(1, 1, 1, 0.9), 2))
-
-	var margin := UIHelpers.make_margin(10, 8)
-	_powerup_popup.add_child(margin)
-	var vbox := UIHelpers.make_vbox(6)
-	margin.add_child(vbox)
-	vbox.add_child(UIHelpers.make_label("⚡ PODER: %s ⚡" % details["title"], 10, COLOR_GOLD, HORIZONTAL_ALIGNMENT_CENTER))
-
-	var content := UIHelpers.make_vbox(5)
-	vbox.add_child(content)
-	content.add_child(_make_tooltip_section("🟢 JUGADOR (TÚ):", Color(0.3, 0.85, 0.45), details["player_desc"]))
-	content.add_child(_make_tooltip_section("🔴 VOLCÁN (LAVA):", Color(0.95, 0.35, 0.35), details["volcan_desc"]))
-
+	_powerup_popup = POWERUP_TOOLTIP_SCENE.instantiate()
 	hud.add_child(_powerup_popup)
+	_powerup_popup.setup(GameContent.POWERUP_DETAILS[type])
 
 	var popup_size := _powerup_popup.get_combined_minimum_size()
 	_powerup_popup.pivot_offset = popup_size / 2.0
@@ -747,12 +726,6 @@ func _show_powerup_tooltip_at_pos(type: String, screen_pos: Vector2) -> void:
 	_powerup_popup_tween.tween_property(_powerup_popup, "scale", Vector2.ONE, 0.22)
 	_powerup_popup_tween.tween_property(_powerup_popup, "modulate:a", 0.85, 0.22)
 	_powerup_popup_tween.tween_property(_powerup_popup, "global_position", target, 0.22)
-
-func _make_tooltip_section(header: String, header_color: Color, desc: String) -> VBoxContainer:
-	var section := UIHelpers.make_vbox(4)
-	section.add_child(UIHelpers.make_label(header, 9, header_color))
-	section.add_child(UIHelpers.make_label(desc, 8, COLOR_TEXT))
-	return section
 
 func _close_powerup_popup() -> void:
 	if _powerup_popup_tween and _powerup_popup_tween.is_running():
@@ -770,134 +743,20 @@ func _close_powerup_popup() -> void:
 # --- RULETA DE CARTAS Y CARTA DEL NIVEL ---
 func _run_card_roulette() -> void:
 	_roulette_active = true
+	var roulette: CardRoulette = CARD_ROULETTE_SCENE.instantiate()
+	roulette.finished.connect(_on_roulette_finished)
+	hud.add_child(roulette)
 
-	_roulette_overlay = ColorRect.new()
-	_roulette_overlay.name = "RouletteOverlay"
-	_roulette_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_roulette_overlay.color = Color.BLACK
-	_roulette_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
-	hud.add_child(_roulette_overlay)
-
-	var vbox := VBoxContainer.new()
-	vbox.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	vbox.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	vbox.grow_vertical = Control.GROW_DIRECTION_BOTH
-	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	vbox.add_theme_constant_override("separation", 30)
-	_roulette_overlay.add_child(vbox)
-
-	vbox.add_child(UIHelpers.make_label("SELECCIONANDO CARTA DEL NIVEL...", 24, COLOR_GOLD, HORIZONTAL_ALIGNMENT_CENTER))
-
-	# Marco del carrusel con recorte
-	var frame := PanelContainer.new()
-	frame.custom_minimum_size = Vector2(700, 240)
-	frame.clip_contents = true
-	frame.add_theme_stylebox_override("panel", UIHelpers.make_panel_style(Color(0.1, 0.1, 0.1, 0.8), Color(1, 1, 1, 0.8), 3))
-	vbox.add_child(frame)
-
-	# Control intermedio para que el HBox no agrande el marco y rompa el recorte
-	var clipper := Control.new()
-	clipper.custom_minimum_size = Vector2(700, 240)
-	frame.add_child(clipper)
-
-	var hbox := HBoxContainer.new()
-	hbox.position.y = 20
-	hbox.add_theme_constant_override("separation", 20)
-	clipper.add_child(hbox)
-
-	_selected_card_type = randi() % GameContent.CARD_DETAILS.size()
-	var card_count := GameContent.CARD_DETAILS.size()
-	var stop_idx := 10 * card_count + _selected_card_type  # se detiene en la décima vuelta
-
-	var card_nodes: Array[PanelContainer] = []
-	for i in 50 * card_count:
-		var card_panel := PanelContainer.new()
-		card_panel.custom_minimum_size = Vector2(140, 200)
-		card_panel.pivot_offset = Vector2(70, 100)
-		card_panel.add_theme_stylebox_override("panel", UIHelpers.make_panel_style(Color(0.15, 0.15, 0.15, 1.0), Color(1, 1, 1, 0.4), 2))
-
-		var tex_rect := TextureRect.new()
-		tex_rect.texture = GameContent.CARD_DETAILS[i % card_count]["texture"]
-		tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		tex_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		card_panel.add_child(tex_rect)
-
-		hbox.add_child(card_panel)
-		card_nodes.append(card_panel)
-
-	# Esperar un frame para que el layout calcule tamaños válidos
-	await get_tree().process_frame
-	if not is_inside_tree():
-		return
-
-	# Carta de 140 px + separación 20; centro del marco en x = 350
-	var step_width := 140 + 20
-	var target_x := 350.0 - (stop_idx * step_width + 70.0)
-	hbox.position.x = 0
-
-	var roulette_tween := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	roulette_tween.tween_property(hbox, "position:x", target_x, 3.5)
-	roulette_tween.chain().tween_callback(func():
-		_reveal_selected_card(vbox, card_nodes[stop_idx]))
-
-func _reveal_selected_card(vbox: VBoxContainer, final_card: PanelContainer) -> void:
-	var bounce_tween := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	bounce_tween.tween_property(final_card, "scale", Vector2(1.15, 1.15), 0.3)
-
-	var final_style: StyleBoxFlat = final_card.get_theme_stylebox("panel").duplicate()
-	final_style.border_color = Color.WHITE
-	final_card.add_theme_stylebox_override("panel", final_style)
-
-	var card: Dictionary = GameContent.CARD_DETAILS[_selected_card_type]
-	var desc_panel := PanelContainer.new()
-	desc_panel.custom_minimum_size = Vector2(360, 80)
-	desc_panel.modulate.a = 0.0
-	desc_panel.add_theme_stylebox_override("panel", UIHelpers.make_panel_style(Color(0.12, 0.12, 0.12, 0.95), Color(1, 1, 1, 0.5), 1))
-
-	var desc_margin := UIHelpers.make_margin(12, 8)
-	desc_panel.add_child(desc_margin)
-	var desc_vbox := VBoxContainer.new()
-	desc_margin.add_child(desc_vbox)
-	desc_vbox.add_child(UIHelpers.make_label(card["title"], 14, COLOR_GOLD, HORIZONTAL_ALIGNMENT_CENTER))
-	var desc_text := UIHelpers.make_label(card["desc"], 11, COLOR_TEXT, HORIZONTAL_ALIGNMENT_CENTER)
-	desc_text.autowrap_mode = TextServer.AUTOWRAP_WORD
-	desc_vbox.add_child(desc_text)
-	vbox.add_child(desc_panel)
-
-	var fade_desc_tween := create_tween()
-	fade_desc_tween.tween_property(desc_panel, "modulate:a", 1.0, 0.4)
-	fade_desc_tween.chain().tween_interval(2.2)
-	fade_desc_tween.chain().tween_callback(_close_card_roulette)
-
-func _close_card_roulette() -> void:
-	if not _roulette_overlay:
-		return
-	var fade_out := create_tween()
-	fade_out.tween_property(_roulette_overlay, "modulate:a", 0.0, 0.4)
-	fade_out.chain().tween_callback(func():
-		_roulette_overlay.queue_free()
-		_roulette_overlay = null
-		_roulette_active = false
-		_setup_bottom_card_ui()
-		# Comienzan los turnos
-		_on_turn_changed(game.current_player))
+func _on_roulette_finished(card_type: int) -> void:
+	_selected_card_type = card_type
+	_roulette_active = false
+	_setup_bottom_card_ui()
+	# Comienzan los turnos
+	_on_turn_changed(game.current_player)
 
 func _setup_bottom_card_ui() -> void:
-	for child in card_slot.get_children():
-		if child is TextureRect:
-			child.queue_free()
-
-	var tex_rect := TextureRect.new()
-	tex_rect.name = "CardTexture"
-	tex_rect.texture = GameContent.CARD_DETAILS[_selected_card_type]["texture"]
-	tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	tex_rect.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	tex_rect.position = Vector2(-12, -72)
-	tex_rect.size = Vector2(120, 171)
-	card_slot.add_child(tex_rect)
-
+	card_texture.texture = GameContent.CARD_DETAILS[_selected_card_type]["texture"]
+	card_texture.visible = true
 	if not card_slot.mouse_entered.is_connected(_on_card_mouse_entered):
 		card_slot.mouse_entered.connect(_on_card_mouse_entered)
 	if not card_slot.mouse_exited.is_connected(_on_card_mouse_exited):
@@ -909,27 +768,12 @@ func _on_card_mouse_entered() -> void:
 	if is_instance_valid(_hover_info_panel):
 		_hover_info_panel.queue_free()
 
-	var card: Dictionary = GameContent.CARD_DETAILS[_selected_card_type]
-	const PANEL_WIDTH := 240.0
-
-	_hover_info_panel = PanelContainer.new()
-	_hover_info_panel.name = "CardHoverInfo"
-	_hover_info_panel.custom_minimum_size = Vector2(PANEL_WIDTH, 110)
-	_hover_info_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_hover_info_panel.add_theme_stylebox_override("panel", UIHelpers.make_panel_style(Color(0.1, 0.1, 0.1, 0.96), Color(1, 1, 1, 0.8), 2))
-
-	var margin := UIHelpers.make_margin(12, 8)
-	_hover_info_panel.add_child(margin)
-	var vbox := UIHelpers.make_vbox(4)
-	margin.add_child(vbox)
-	vbox.add_child(UIHelpers.make_label(card["title"], 12, COLOR_GOLD, HORIZONTAL_ALIGNMENT_CENTER))
-	var desc_lbl := UIHelpers.make_label(card["desc"], 10, COLOR_TEXT, HORIZONTAL_ALIGNMENT_CENTER)
-	desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
-	vbox.add_child(desc_lbl)
-
+	_hover_info_panel = CARD_HOVER_SCENE.instantiate()
 	hud.add_child(_hover_info_panel)
+	_hover_info_panel.setup(GameContent.CARD_DETAILS[_selected_card_type])
 
-	var target_x := card_slot.global_position.x + card_slot.size.x / 2.0 - PANEL_WIDTH / 2.0
+	var panel_width := _hover_info_panel.custom_minimum_size.x
+	var target_x := card_slot.global_position.x + card_slot.size.x / 2.0 - panel_width / 2.0
 	var target_y := card_slot.global_position.y - 125.0
 	_hover_info_panel.global_position = Vector2(target_x, target_y + 15.0)
 	_hover_info_panel.modulate.a = 0.0

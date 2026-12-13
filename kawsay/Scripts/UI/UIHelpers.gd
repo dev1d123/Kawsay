@@ -80,38 +80,3 @@ static func bind_volume_sliders(music_slider: HSlider, sfx_slider: HSlider, musi
 		AudioManager.set_sfx_volume(v)
 		refresh.call())
 	refresh.call()
-
-## Crea un StyleBoxFlat con fondo y borde uniforme.
-static func make_panel_style(bg: Color, border: Color, border_width: int) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = bg
-	style.border_color = border
-	style.set_border_width_all(border_width)
-	return style
-
-## Crea un MarginContainer con márgenes horizontales y verticales.
-static func make_margin(horizontal: int, vertical: int) -> MarginContainer:
-	var margin := MarginContainer.new()
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.add_theme_constant_override("margin_left", horizontal)
-	margin.add_theme_constant_override("margin_right", horizontal)
-	margin.add_theme_constant_override("margin_top", vertical)
-	margin.add_theme_constant_override("margin_bottom", vertical)
-	return margin
-
-## Crea un VBoxContainer con la separación indicada.
-static func make_vbox(separation: int) -> VBoxContainer:
-	var vbox := VBoxContainer.new()
-	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vbox.add_theme_constant_override("separation", separation)
-	return vbox
-
-## Crea un Label que no intercepta el ratón.
-static func make_label(text: String, font_size: int, color: Color, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
-	var lbl := Label.new()
-	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	lbl.text = text
-	lbl.horizontal_alignment = align
-	lbl.add_theme_font_size_override("font_size", font_size)
-	lbl.add_theme_color_override("font_color", color)
-	return lbl

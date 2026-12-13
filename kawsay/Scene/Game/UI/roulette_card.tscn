@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.15, 0.15, 0.15, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.4)
+
+[node name="RouletteCard" type="PanelContainer"]
+custom_minimum_size = Vector2(140, 200)
+pivot_offset = Vector2(70, 100)
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Texture" type="TextureRect" parent="."]
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
