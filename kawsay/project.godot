@@ -31,7 +31,7 @@ window/stretch/aspect="expand"
 
 [gui]
 
-theme/custom_font="res://Font/MoonlitFlow-Regular.ttf"
+theme/custom="res://Theme/kawsay_theme.tres"
 
 [physics]
 

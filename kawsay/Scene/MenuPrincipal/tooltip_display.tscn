@@ -2,11 +2,25 @@
 
 [ext_resource type="Script" uid="uid://vlo87krbqbu2" path="res://Scripts/Map Menu/Tooltip_Display.gd" id="1_fcwbw"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fcwbw"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 0, 0, 0.65)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.25)
+
 [node name="TooltipDisplay" type="CanvasLayer" unique_id=1434802037]
+layer = 100
 script = ExtResource("1_fcwbw")
 
 [node name="Panel" type="PanelContainer" parent="." unique_id=178885142]
 physics_interpolation_mode = 1
+visible = false
 custom_minimum_size = Vector2(100, 50)
 anchors_preset = -1
 anchor_left = 0.047000002
@@ -21,10 +35,16 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 8.0
 focus_mode = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_fcwbw")
 accessibility_region = true
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1565712502]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="Panel/MarginContainer" unique_id=1209577828]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 2

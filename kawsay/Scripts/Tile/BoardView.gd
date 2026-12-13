@@ -100,7 +100,6 @@ var _drag_preview: TextureRect = null
 @onready var result_level_select_button: Button = $HUD/ResultDialog/Margin/VBox/ButtonsHBox/LevelSelectBtn
 
 @onready var powerup_slots: HBoxContainer = $HUD/BottomCategoryBar/Margin/CategoriesHBox/PowerupsSection/Margin/VBox/SlotsHBox
-@onready var cartas_section: Control = $HUD/BottomCategoryBar/Margin/CategoriesHBox/CartasSection
 @onready var card_slot: Panel = $HUD/BottomCategoryBar/Margin/CategoriesHBox/CartasSection/Margin/VBox/SlotsHBox/Slot1
 
 func _ready() -> void:
@@ -120,9 +119,7 @@ func _ready() -> void:
 	AudioManager.play_music("level")
 
 	_setup_hud()
-	_init_bottom_card_layout()
 	_update_powerups_hud()
-	UIHelpers.apply_custom_fonts(self)
 	_run_card_roulette()
 	UIHelpers.enable_click_sfx(self)
 
@@ -359,11 +356,6 @@ func _on_game_won(player_id: int) -> void:
 			_set_result_title("¡EMPATE!", Color(0.6, 0.7, 0.85))
 			result_message.text = "No quedan movimientos disponibles en el %s." % lvl_name
 
-	# Panel translúcido para ver el tablero detrás
-	var style = result_dialog.get_theme_stylebox("panel").duplicate()
-	if style is StyleBoxFlat:
-		style.bg_color.a = 0.40
-		result_dialog.add_theme_stylebox_override("panel", style)
 	UIHelpers.pop_in(result_dialog, 0.35)
 
 func _set_result_title(text: String, color: Color) -> void:
@@ -776,22 +768,6 @@ func _close_powerup_popup() -> void:
 		tween.chain().tween_callback(panel.queue_free)
 
 # --- RULETA DE CARTAS Y CARTA DEL NIVEL ---
-func _init_bottom_card_layout() -> void:
-	var slots_hbox := card_slot.get_parent() as Control
-	slots_hbox.get_node("Slot2").visible = false
-	slots_hbox.get_node("Slot3").visible = false
-
-	cartas_section.size_flags_stretch_ratio = 0.75
-	# Sin recorte, para que la carta sobresalga de la barra
-	for ctrl: Control in [cartas_section, cartas_section.get_node("Margin"), cartas_section.get_node("Margin/VBox"), slots_hbox, card_slot]:
-		ctrl.clip_contents = false
-
-	card_slot.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-	card_slot.custom_minimum_size = Vector2(96, 132)
-	var orig_label := card_slot.get_node_or_null("Label")
-	if orig_label:
-		orig_label.visible = false
-
 func _run_card_roulette() -> void:
 	_roulette_active = true
 
@@ -908,10 +884,6 @@ func _close_card_roulette() -> void:
 		_on_turn_changed(game.current_player))
 
 func _setup_bottom_card_ui() -> void:
-	# Mover la etiqueta "CARTAS" debajo de los slots
-	var vbox := cartas_section.get_node("Margin/VBox")
-	vbox.move_child(vbox.get_node("HeaderLabel"), 1)
-
 	for child in card_slot.get_children():
 		if child is TextureRect:
 			child.queue_free()

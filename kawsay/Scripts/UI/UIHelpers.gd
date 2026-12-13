@@ -2,29 +2,7 @@ class_name UIHelpers
 extends RefCounted
 ## Utilidades de interfaz compartidas por el menú principal y la escena de juego.
 
-const FONT_REGULAR: FontFile = preload("res://Font/MoonlitFlow-Regular.ttf")
-const FONT_ITALIC: FontFile = preload("res://Font/MoonlitFlow-Italic.ttf")
-
-## Nodos cuyo nombre contiene alguna de estas palabras usan la fuente itálica.
-const ITALIC_NAME_KEYWORDS: Array[String] = ["sub", "desc", "badge", "info", "objective"]
-
 const CLICK_SFX_META := &"_click_sfx_connected"
-
-## Aplica las fuentes del juego a todos los textos bajo `node`.
-## Con `outline_color_fn`, además simula negrita con un contorno del color que devuelva.
-static func apply_custom_fonts(node: Node, outline_color_fn: Callable = Callable()) -> void:
-	if node is Label or node is Button or node is LineEdit or node is RichTextLabel:
-		var node_name := String(node.name).to_lower()
-		var use_italic := ITALIC_NAME_KEYWORDS.any(func(k): return k in node_name)
-		node.add_theme_font_override("font", FONT_ITALIC if use_italic else FONT_REGULAR)
-
-		if outline_color_fn.is_valid():
-			var outline := 3 if node.get_theme_font_size("font_size") > 20 else 2
-			node.add_theme_color_override("font_outline_color", outline_color_fn.call(node))
-			node.add_theme_constant_override("outline_size", outline)
-
-	for child in node.get_children():
-		apply_custom_fonts(child, outline_color_fn)
 
 ## Reproduce el sonido de clic en todos los botones bajo `root`
 ## y en los que se creen mientras `root` esté en el árbol.

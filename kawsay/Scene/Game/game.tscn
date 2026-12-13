@@ -52,8 +52,6 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1, 1, 1, 0.7)
 
-
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hud"]
 bg_color = Color(0.18, 0.18, 0.18, 0.92)
 border_width_left = 2
@@ -61,7 +59,6 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1, 1, 1, 0.9)
-
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hud_hover"]
 bg_color = Color(0.26, 0.26, 0.26, 1)
@@ -71,13 +68,10 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1, 1, 1, 1)
 
-
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottom_bar"]
 bg_color = Color(0.1, 0.1, 0.1, 0.95)
 border_width_top = 3
 border_color = Color(1, 1, 1, 0.6)
-
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_category_card"]
 bg_color = Color(0.15, 0.15, 0.15, 0.85)
@@ -87,6 +81,7 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(1, 1, 1, 0.6)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1k6df"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot_item"]
 bg_color = Color(0.22, 0.22, 0.22, 0.8)
@@ -96,7 +91,6 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(1, 1, 1, 0.4)
 
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
 bg_color = Color(0.16, 0.16, 0.16, 0.98)
 border_width_left = 2
@@ -105,7 +99,13 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1, 1, 1, 0.7)
 
-
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p5aa2"]
+bg_color = Color(0.16, 0.16, 0.16, 0.4)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.7)
 
 [node name="Tile" type="Node2D" unique_id=1535942967 node_paths=PackedStringArray("tile_map_layer", "camera")]
 script = ExtResource("1_n4sht")
@@ -163,6 +163,7 @@ horizontal_alignment = 1
 
 [node name="ObjectiveLabel" type="Label" parent="HUD/TopCenterBanner/Margin/VBox" unique_id=1736862661]
 layout_mode = 2
+theme_type_variation = &"ItalicLabel"
 theme_override_colors/font_color = Color(0.65, 0.7, 0.8, 1)
 theme_override_font_sizes/font_size = 13
 text = "🎯 Objetivo: Conecta 4 fichas en línea para ganar"
@@ -242,6 +243,7 @@ alignment = 1
 [node name="CartasSection" type="PanelContainer" parent="HUD/BottomCategoryBar/Margin/CategoriesHBox" unique_id=1008911593]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.75
 theme_override_styles/panel = SubResource("StyleBoxFlat_category_card")
 
 [node name="Margin" type="MarginContainer" parent="HUD/BottomCategoryBar/Margin/CategoriesHBox/CartasSection" unique_id=177362887]
@@ -256,24 +258,18 @@ layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="HeaderLabel" type="Label" parent="HUD/BottomCategoryBar/Margin/CategoriesHBox/CartasSection/Margin/VBox" unique_id=1299339445]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.960784, 0.745098, 0.278431, 1)
-theme_override_font_sizes/font_size = 14
-text = "CARTAS"
-horizontal_alignment = 1
-
 [node name="SlotsHBox" type="HBoxContainer" parent="HUD/BottomCategoryBar/Margin/CategoriesHBox/CartasSection/Margin/VBox" unique_id=1765848068]
 layout_mode = 2
 theme_override_constants/separation = 6
 alignment = 1
 
 [node name="Slot1" type="Panel" parent="HUD/BottomCategoryBar/Margin/CategoriesHBox/CartasSection/Margin/VBox/SlotsHBox" unique_id=1304625917]
-custom_minimum_size = Vector2(50, 48)
+custom_minimum_size = Vector2(96, 132)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_item")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_1k6df")
 
 [node name="Label" type="Label" parent="HUD/BottomCategoryBar/Margin/CategoriesHBox/CartasSection/Margin/VBox/SlotsHBox/Slot1" unique_id=1188400578]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -287,6 +283,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Slot2" type="Panel" parent="HUD/BottomCategoryBar/Margin/CategoriesHBox/CartasSection/Margin/VBox/SlotsHBox" unique_id=626146199]
+visible = false
 custom_minimum_size = Vector2(50, 48)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_slot_item")
@@ -305,6 +302,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Slot3" type="Panel" parent="HUD/BottomCategoryBar/Margin/CategoriesHBox/CartasSection/Margin/VBox/SlotsHBox" unique_id=887039678]
+visible = false
 custom_minimum_size = Vector2(50, 48)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_slot_item")
@@ -321,6 +319,13 @@ theme_override_font_sizes/font_size = 12
 text = "Carta III"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="HeaderLabel" type="Label" parent="HUD/BottomCategoryBar/Margin/CategoriesHBox/CartasSection/Margin/VBox" unique_id=1299339445]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.745098, 0.278431, 1)
+theme_override_font_sizes/font_size = 14
+text = "CARTAS"
+horizontal_alignment = 1
 
 [node name="PowerupsSection" type="PanelContainer" parent="HUD/BottomCategoryBar/Margin/CategoriesHBox" unique_id=930392455]
 layout_mode = 2
@@ -405,7 +410,6 @@ text = "Fuego"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-
 [node name="PauseOverlay" type="Control" parent="HUD" unique_id=1248655469]
 process_mode = 3
 visible = false
@@ -450,6 +454,7 @@ horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="HUD/PauseOverlay/VBox" unique_id=1164125276]
 layout_mode = 2
+theme_type_variation = &"ItalicLabel"
 theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
 theme_override_font_sizes/font_size = 18
 text = "Haz click en cualquier parte de la pantalla para reanudar"
@@ -577,7 +582,7 @@ offset_right = 250.0
 offset_bottom = 170.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+theme_override_styles/panel = SubResource("StyleBoxFlat_p5aa2")
 
 [node name="Margin" type="MarginContainer" parent="HUD/ResultDialog" unique_id=2133784325]
 layout_mode = 2
@@ -608,6 +613,7 @@ autowrap_mode = 2
 
 [node name="UnlockInfoLabel" type="Label" parent="HUD/ResultDialog/Margin/VBox" unique_id=651886003]
 layout_mode = 2
+theme_type_variation = &"ItalicLabel"
 theme_override_colors/font_color = Color(0.3, 0.85, 0.55, 1)
 theme_override_font_sizes/font_size = 16
 text = "¡Se ha desbloqueado el Nivel 2!"
