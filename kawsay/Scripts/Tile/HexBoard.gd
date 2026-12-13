@@ -87,25 +87,38 @@ func check_win_conditions(player_id: int, conditions: Array[WinCondition]) -> bo
 		if r > 0:
 			return false
 	return true
+
 func can_place_at(coord: Vector2i) -> bool:
 	if not is_valid_empty_cell(coord):
 		return false
 	if _cells.is_empty():
 		return true
-	return _has_occupied_neighbor(coord)
+	return has_occupied_neighbor(coord)
 
-func _has_occupied_neighbor(coord: Vector2i) -> bool:
-	var neighbors: Array = _neighbor_map.get(coord, [])
-	for n in neighbors:
-		if n != INVALID and _cells.has(n):
+func has_occupied_neighbor(coord: Vector2i) -> bool:
+	for n in get_neighbors(coord):
+		if _cells.has(n):
 			return true
 	return false
+
+## Vecinos existentes de coord (sin las posiciones fuera del tablero).
+func get_neighbors(coord: Vector2i) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	for n in _neighbor_map.get(coord, []):
+		if n != INVALID:
+			result.append(n)
+	return result
 
 func place_piece(coord: Vector2i, player_id: int) -> bool:
 	if not can_place_at(coord):
 		return false
 	_cells[coord] = player_id
 	return true
+
+## Coloca o reemplaza una ficha ignorando las reglas de adyacencia (usado por los powerups).
+func set_piece(coord: Vector2i, player_id: int) -> void:
+	if _valid_coords.has(coord):
+		_cells[coord] = player_id
 
 func undo_piece(coord: Vector2i) -> void:
 	_cells.erase(coord)
@@ -132,7 +145,7 @@ func check_winner_at(coord: Vector2i, player_id: int) -> bool:
 		if count >= win_length:
 			return true
 	return false
-	
+
 func evaluate_placement(coord: Vector2i, for_player: int) -> int:
 	var axes: Array = [[0, 3], [1, 4], [2, 5]]
 	var total_score: int = 0
@@ -170,6 +183,7 @@ func evaluate_placement(coord: Vector2i, for_player: int) -> int:
 			total_score += 100000  # jugada ganadora inmediata
 
 	return total_score
+
 func has_valid_moves() -> bool:
 	for coord in _valid_coords.keys():
 		if can_place_at(coord):

@@ -28,13 +28,7 @@ static func spawn_powerup_pickup_particles(parent: Node, screen_pos: Vector2) ->
 	particles.global_position = screen_pos
 	particles.emitting = true
 	
-	var tree = parent.get_tree()
-	if tree:
-		var timer = tree.create_timer(1.0)
-		timer.timeout.connect(func():
-			if is_instance_valid(particles):
-				particles.queue_free()
-		)
+	_free_after(particles, 1.0)
 
 ## Partículas de bola de fuego parabólica y su posterior explosión
 static func launch_fireball(parent: Node, start_world: Vector2, target_world: Vector2) -> void:
@@ -212,10 +206,9 @@ static func spawn_fireball_explosion_particles(parent: Node, world_pos: Vector2)
 	smoke.emitting = true
 	
 	# Sonido de explosión
-	if parent.get_node_or_null("/root/AudioManager"):
-		parent.get_node("/root/AudioManager").play_sfx("explosion")
+	AudioManager.play_sfx("explosion")
 		
-	parent.get_tree().create_timer(1.6).timeout.connect(container.queue_free)
+	_free_after(container, 1.6)
 
 ## Animación de martillo golpeando una celda con partículas por cada impacto (5 golpes, ~2 seg)
 static func play_hammer_strike(parent: Node, cell_local_pos: Vector2) -> void:
@@ -305,11 +298,10 @@ static func _spawn_hammer_impact_particles(parent: Node, local_offset: Vector2) 
 	dust.emitting = true
 	
 	# Sonido de martillazo
-	if parent.get_node_or_null("/root/AudioManager"):
-		parent.get_node("/root/AudioManager").play_sfx("hammer")
+	AudioManager.play_sfx("hammer")
 		
-	parent.get_tree().create_timer(0.65).timeout.connect(sparks.queue_free)
-	parent.get_tree().create_timer(0.65).timeout.connect(dust.queue_free)
+	_free_after(sparks, 0.65)
+	_free_after(dust, 0.65)
 
 ## Animación de lluvia en una celda considerando perspectiva 3D (duración 3 segundos)
 static func play_rain_effect(parent: Node, cell_local_pos: Vector2) -> void:
@@ -384,21 +376,15 @@ static func play_rain_effect(parent: Node, cell_local_pos: Vector2) -> void:
 	splashes.emitting = true
 	
 	# Sonido de lluvia
-	if parent.get_node_or_null("/root/AudioManager"):
-		parent.get_node("/root/AudioManager").play_sfx("rain")
+	AudioManager.play_sfx("rain")
 		
-	parent.get_tree().create_timer(3.0).timeout.connect(func():
-		if is_instance_valid(cloud): cloud.emitting = false
-		if is_instance_valid(rain_drops): rain_drops.emitting = false
-		if is_instance_valid(splashes): splashes.emitting = false
-	)
-	
-	parent.get_tree().create_timer(3.8).timeout.connect(func():
-		if is_instance_valid(container):
-			container.queue_free()
-	)
+	_after(container, 3.0, func():
+		cloud.emitting = false
+		rain_drops.emitting = false
+		splashes.emitting = false)
+	_free_after(container, 3.8)
 
-## Animación de columna de fuego y brasas en una celda (tecla X)
+## Animación de columna de fuego y brasas en una celda
 static func play_fire_effect(parent: Node, cell_local_pos: Vector2) -> void:
 	var container := Node2D.new()
 	container.position = cell_local_pos
@@ -453,16 +439,12 @@ static func play_fire_effect(parent: Node, cell_local_pos: Vector2) -> void:
 	flames.emitting = true
 	smoke.emitting = true
 
-	parent.get_tree().create_timer(2.0).timeout.connect(func():
-		if is_instance_valid(flames): flames.emitting = false
-		if is_instance_valid(smoke): smoke.emitting = false
-	)
-	parent.get_tree().create_timer(2.8).timeout.connect(func():
-		if is_instance_valid(container):
-			container.queue_free()
-	)
+	_after(container, 2.0, func():
+		flames.emitting = false
+		smoke.emitting = false)
+	_free_after(container, 2.8)
 
-## Animación de expansión radial de magma fundido (tecla C)
+## Animación de expansión radial de magma fundido
 static func play_magma_expansion_effect(parent: Node, cell_local_pos: Vector2) -> void:
 	var container := Node2D.new()
 	container.position = cell_local_pos
@@ -509,16 +491,12 @@ static func play_magma_expansion_effect(parent: Node, cell_local_pos: Vector2) -
 	magma_wave.emitting = true
 	embers.emitting = true
 
-	parent.get_tree().create_timer(2.0).timeout.connect(func():
-		if is_instance_valid(magma_wave): magma_wave.emitting = false
-		if is_instance_valid(embers): embers.emitting = false
-	)
-	parent.get_tree().create_timer(2.8).timeout.connect(func():
-		if is_instance_valid(container):
-			container.queue_free()
-	)
+	_after(container, 2.0, func():
+		magma_wave.emitting = false
+		embers.emitting = false)
+	_free_after(container, 2.8)
 
-## Animación festiva de explosión de confeti multicolor (tecla V)
+## Animación festiva de explosión de confeti multicolor
 static func play_confetti_effect(parent: Node, cell_local_pos: Vector2) -> void:
 	var container := Node2D.new()
 	container.position = cell_local_pos + Vector2(0, -40) # Lanzado desde el centro de la celda
@@ -565,7 +543,14 @@ static func play_confetti_effect(parent: Node, cell_local_pos: Vector2) -> void:
 		emitters.append(confetti)
 		confetti.emitting = true
 
-	parent.get_tree().create_timer(2.5).timeout.connect(func():
-		if is_instance_valid(container):
-			container.queue_free()
-	)
+	_free_after(container, 2.5)
+
+## Ejecuta `action` tras `delay` segundos; se cancela si `owner` se libera antes
+## (p. ej. al reiniciar el nivel en medio de una animación).
+static func _after(owner: Node, delay: float, action: Callable) -> void:
+	var tween := owner.create_tween()
+	tween.tween_interval(delay)
+	tween.tween_callback(action)
+
+static func _free_after(node: Node, delay: float) -> void:
+	_after(node, delay, node.queue_free)

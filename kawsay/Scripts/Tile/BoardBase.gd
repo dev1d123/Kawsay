@@ -20,6 +20,15 @@ func place_piece(coord: Vector2i, player_id: int) -> bool:
 	push_error("place_piece() no implementado")
 	return false
 
+## Coloca o reemplaza una ficha sin validar reglas (efectos de powerups).
+func set_piece(coord: Vector2i, player_id: int) -> void:
+	push_error("set_piece() no implementado")
+
+## True si player_id cumple todas las condiciones de victoria.
+func check_win_conditions(player_id: int, conditions: Array[WinCondition]) -> bool:
+	push_error("check_win_conditions() no implementado")
+	return false
+
 func check_winner_at(coord: Vector2i, player_id: int) -> bool:
 	push_error("check_winner_at() no implementado")
 	return false
