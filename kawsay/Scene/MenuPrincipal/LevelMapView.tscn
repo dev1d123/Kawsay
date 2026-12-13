@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://buaded84iagyq" path="res://Scripts/Map Menu/Level_MapView.gd" id="1_podrh"]
 [ext_resource type="Script" uid="uid://bjo7jt45y20ph" path="res://Scripts/Others/Camera_Controller.gd" id="2_rd7ne"]
 [ext_resource type="Texture2D" uid="uid://x75pxgg6dfhj" path="res://Sprites/Prueba/Map.png" id="3_rd7ne"]
+[ext_resource type="PackedScene" uid="uid://chdla8tlbtrf5" path="res://Scene/MenuPrincipal/level_marker.tscn" id="4_marker"]
 
 [node name="LevelMapView" type="Node2D" unique_id=1110331614 node_paths=PackedStringArray("map_sprite", "camera")]
 script = ExtResource("1_podrh")
@@ -15,3 +16,65 @@ board_offset_units = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=387810516]
 texture = ExtResource("3_rd7ne")
+
+[node name="Markers" type="Node2D" parent="." unique_id=1900000000]
+
+[node name="Level01" parent="Markers" unique_id=1900000001 instance=ExtResource("4_marker")]
+position = Vector2(-360, 333)
+level_number = 1
+
+[node name="Level02" parent="Markers" unique_id=1900000002 instance=ExtResource("4_marker")]
+position = Vector2(-13, 278)
+level_number = 2
+
+[node name="Level03" parent="Markers" unique_id=1900000003 instance=ExtResource("4_marker")]
+position = Vector2(-282, 700)
+level_number = 3
+
+[node name="Level04" parent="Markers" unique_id=1900000004 instance=ExtResource("4_marker")]
+position = Vector2(-1056, 350)
+level_number = 4
+
+[node name="Level05" parent="Markers" unique_id=1900000005 instance=ExtResource("4_marker")]
+position = Vector2(-386, 22)
+level_number = 5
+
+[node name="Level06" parent="Markers" unique_id=1900000006 instance=ExtResource("4_marker")]
+position = Vector2(-555, -150)
+level_number = 6
+
+[node name="Level07" parent="Markers" unique_id=1900000007 instance=ExtResource("4_marker")]
+position = Vector2(-700, -371)
+level_number = 7
+
+[node name="Level08" parent="Markers" unique_id=1900000008 instance=ExtResource("4_marker")]
+position = Vector2(-230, -330)
+level_number = 8
+
+[node name="Level09" parent="Markers" unique_id=1900000009 instance=ExtResource("4_marker")]
+position = Vector2(49, -71)
+level_number = 9
+
+[node name="Level10" parent="Markers" unique_id=1900000010 instance=ExtResource("4_marker")]
+position = Vector2(400, 400)
+level_number = 10
+
+[node name="Level11" parent="Markers" unique_id=1900000011 instance=ExtResource("4_marker")]
+position = Vector2(640, 84)
+level_number = 11
+
+[node name="Level12" parent="Markers" unique_id=1900000012 instance=ExtResource("4_marker")]
+position = Vector2(840, -9)
+level_number = 12
+
+[node name="Level13" parent="Markers" unique_id=1900000013 instance=ExtResource("4_marker")]
+position = Vector2(1050, -150)
+level_number = 13
+
+[node name="Level14" parent="Markers" unique_id=1900000014 instance=ExtResource("4_marker")]
+position = Vector2(850, -450)
+level_number = 14
+
+[node name="Level15" parent="Markers" unique_id=1900000015 instance=ExtResource("4_marker")]
+position = Vector2(1110, -710)
+level_number = 15

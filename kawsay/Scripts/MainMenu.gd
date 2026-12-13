@@ -31,15 +31,6 @@ func _ready() -> void:
 	AudioManager.play_music("menu")
 	UIHelpers.enable_click_sfx(self)
 
-	for panel: Control in [credits_panel, settings_panel]:
-		panel.visible = false
-		panel.modulate.a = 0.0
-		panel.scale = Vector2(0.85, 0.85)
-	level_select_overlay.visible = false
-	level_select_overlay.modulate.a = 0.0
-	log_banner.visible = false
-	log_banner.modulate.a = 0.0
-
 	UIHelpers.bind_volume_sliders(music_slider, sfx_slider, music_val_label, sfx_val_label)
 
 	play_button.pressed.connect(_on_play_pressed)

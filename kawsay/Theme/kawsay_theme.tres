@@ -2,8 +2,74 @@
 
 [ext_resource type="FontFile" path="res://Font/MoonlitFlow-Italic.ttf" id="1_j1ss3"]
 [ext_resource type="FontFile" path="res://Font/MoonlitFlow-Regular.ttf" id="2_yq07r"]
+[ext_resource type="Texture2D" path="res://Sprites/UI/sillar_tile.png" id="3_sillar"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cream"]
+texture = ExtResource("3_sillar")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.92, 0.9, 0.85, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cream_hover"]
+texture = ExtResource("3_sillar")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.98, 0.96, 0.92, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mint"]
+texture = ExtResource("3_sillar")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.68, 0.88, 0.78, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mint_hover"]
+texture = ExtResource("3_sillar")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.78, 0.95, 0.86, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_coral"]
+texture = ExtResource("3_sillar")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.94, 0.72, 0.74, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_coral_hover"]
+texture = ExtResource("3_sillar")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.98, 0.82, 0.84, 1)
 
 [resource]
 default_font = ExtResource("2_yq07r")
 ItalicLabel/base_type = &"Label"
 ItalicLabel/fonts/font = ExtResource("1_j1ss3")
+SillarButton/base_type = &"Button"
+SillarButton/colors/font_color = Color(0.16, 0.16, 0.22, 1)
+SillarButton/colors/font_focus_color = Color(0.16, 0.16, 0.22, 1)
+SillarButton/colors/font_hover_color = Color(0.16, 0.16, 0.22, 1)
+SillarButton/colors/font_outline_color = Color(0.12, 0.14, 0.2, 1)
+SillarButton/colors/font_pressed_color = Color(0.16, 0.16, 0.22, 1)
+SillarButton/constants/outline_size = 2
+SillarButton/styles/focus = SubResource("StyleBoxEmpty_focus")
+SillarButton/styles/hover = SubResource("StyleBoxTexture_cream_hover")
+SillarButton/styles/normal = SubResource("StyleBoxTexture_cream")
+SillarButton/styles/pressed = SubResource("StyleBoxTexture_cream_hover")
+SillarPlayButton/base_type = &"SillarButton"
+SillarPlayButton/colors/font_color = Color(0.08, 0.25, 0.18, 1)
+SillarPlayButton/colors/font_focus_color = Color(0.08, 0.25, 0.18, 1)
+SillarPlayButton/colors/font_hover_color = Color(0.08, 0.25, 0.18, 1)
+SillarPlayButton/colors/font_pressed_color = Color(0.08, 0.25, 0.18, 1)
+SillarPlayButton/styles/hover = SubResource("StyleBoxTexture_mint_hover")
+SillarPlayButton/styles/normal = SubResource("StyleBoxTexture_mint")
+SillarPlayButton/styles/pressed = SubResource("StyleBoxTexture_mint_hover")
+SillarQuitButton/base_type = &"SillarButton"
+SillarQuitButton/colors/font_color = Color(0.38, 0.12, 0.15, 1)
+SillarQuitButton/colors/font_focus_color = Color(0.38, 0.12, 0.15, 1)
+SillarQuitButton/colors/font_hover_color = Color(0.38, 0.12, 0.15, 1)
+SillarQuitButton/colors/font_pressed_color = Color(0.38, 0.12, 0.15, 1)
+SillarQuitButton/styles/hover = SubResource("StyleBoxTexture_coral_hover")
+SillarQuitButton/styles/normal = SubResource("StyleBoxTexture_coral")
+SillarQuitButton/styles/pressed = SubResource("StyleBoxTexture_coral_hover")

@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://b7grfhpe6dwr1" path="res://Scripts/MainMenu.gd" id="1_mainmenu"]
 [ext_resource type="PackedScene" uid="uid://dnbh5yk2tu67l" path="res://Scene/MenuPrincipal/LevelMapView.tscn" id="2_g4x05"]
 [ext_resource type="Texture2D" uid="uid://bdssp7w8vaqey" path="res://Sprites/Prueba/TilesMap.png" id="2_s36rf"]
-[ext_resource type="Script" uid="uid://b6ug6whqnf3ax" path="res://Scripts/UI/SillarButton.gd" id="3_sj742"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sj742"]
 texture = ExtResource("2_s36rf")
@@ -60,8 +59,6 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 shadow_color = Color(0, 0, 0, 0.45)
 shadow_size = 16
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_65uc1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_log_banner"]
 bg_color = Color(0.0901961, 0.278431, 0.219608, 0.95)
@@ -149,19 +146,10 @@ offset_right = -24.0
 offset_bottom = 72.0
 grow_horizontal = 0
 focus_mode = 0
-theme_override_colors/font_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_focus_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_pressed_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_hover_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_outline_color = Color(0.12, 0.14, 0.2, 1)
+theme_type_variation = &"SillarButton"
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_65uc1")
 text = "?"
-script = ExtResource("3_sj742")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2146148085]
 layout_mode = 1
@@ -208,77 +196,37 @@ alignment = 1
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
-theme_override_colors/font_color = Color(0.08, 0.25, 0.18, 1)
-theme_override_colors/font_focus_color = Color(0.08, 0.25, 0.18, 1)
-theme_override_colors/font_pressed_color = Color(0.08, 0.25, 0.18, 1)
-theme_override_colors/font_hover_color = Color(0.08, 0.25, 0.18, 1)
-theme_override_colors/font_outline_color = Color(0.12, 0.14, 0.2, 1)
+theme_type_variation = &"SillarPlayButton"
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_65uc1")
 text = "JUGAR"
-script = ExtResource("3_sj742")
-tint_normal = Color(0.68, 0.88, 0.78, 1)
-tint_hover = Color(0.78, 0.95, 0.86, 1)
 
 [node name="SettingsButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer" unique_id=1676666488]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
-theme_override_colors/font_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_focus_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_pressed_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_hover_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_outline_color = Color(0.12, 0.14, 0.2, 1)
+theme_type_variation = &"SillarButton"
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_65uc1")
 text = "CONFIGURACIÓN"
-script = ExtResource("3_sj742")
 
 [node name="CreditsButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer" unique_id=1469083474]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
-theme_override_colors/font_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_focus_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_pressed_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_hover_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_outline_color = Color(0.12, 0.14, 0.2, 1)
+theme_type_variation = &"SillarButton"
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_65uc1")
 text = "CRÉDITOS"
-script = ExtResource("3_sj742")
 
 [node name="QuitButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer" unique_id=1018400526]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
-theme_override_colors/font_color = Color(0.38, 0.12, 0.15, 1)
-theme_override_colors/font_focus_color = Color(0.38, 0.12, 0.15, 1)
-theme_override_colors/font_pressed_color = Color(0.38, 0.12, 0.15, 1)
-theme_override_colors/font_hover_color = Color(0.38, 0.12, 0.15, 1)
-theme_override_colors/font_outline_color = Color(0.12, 0.14, 0.2, 1)
+theme_type_variation = &"SillarQuitButton"
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_65uc1")
 text = "SALIR"
-script = ExtResource("3_sj742")
-tint_normal = Color(0.94, 0.72, 0.74, 1)
-tint_hover = Color(0.98, 0.82, 0.84, 1)
 
 [node name="LevelSelectOverlay" type="Control" parent="." unique_id=981398740]
 visible = false
@@ -365,19 +313,9 @@ alignment = 1
 custom_minimum_size = Vector2(160, 48)
 layout_mode = 2
 focus_mode = 0
-theme_override_colors/font_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_focus_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_pressed_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_hover_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_outline_color = Color(0.12, 0.14, 0.2, 1)
-theme_override_constants/outline_size = 2
+theme_type_variation = &"SillarButton"
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_65uc1")
 text = "VOLVER"
-script = ExtResource("3_sj742")
 
 [node name="SettingsOverlay" type="PanelContainer" parent="." unique_id=818617907]
 visible = false
@@ -490,19 +428,9 @@ custom_minimum_size = Vector2(160, 44)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
-theme_override_colors/font_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_focus_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_pressed_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_hover_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_outline_color = Color(0.12, 0.14, 0.2, 1)
-theme_override_constants/outline_size = 2
+theme_type_variation = &"SillarButton"
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_65uc1")
 text = "VOLVER"
-script = ExtResource("3_sj742")
 
 [node name="CreditsOverlay" type="PanelContainer" parent="." unique_id=1594764133]
 visible = false
@@ -597,19 +525,9 @@ custom_minimum_size = Vector2(160, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
-theme_override_colors/font_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_focus_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_pressed_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_hover_color = Color(0.16, 0.16, 0.22, 1)
-theme_override_colors/font_outline_color = Color(0.12, 0.14, 0.2, 1)
-theme_override_constants/outline_size = 2
+theme_type_variation = &"SillarButton"
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_65uc1")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_65uc1")
 text = "VOLVER"
-script = ExtResource("3_sj742")
 
 [node name="LogBanner" type="PanelContainer" parent="." unique_id=2094507564]
 visible = false
