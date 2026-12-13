@@ -33,6 +33,7 @@ func _stop_glow_pulse() -> void:
 		_glow_tween.kill()
 	if sprite:
 		sprite.modulate = Color.WHITE
+
 func _ready() -> void:
 	input_pickable = true
 	mouse_entered.connect(_on_mouse_entered)
@@ -46,13 +47,6 @@ func setup(number: int, lvl_name: String, is_unlocked: bool) -> void:
 	unlocked = is_unlocked
 	if is_inside_tree():
 		_refresh_visual()
-		
-func set_unlocked(value: bool) -> void:
-	unlocked = value
-	_update_visual()
-
-func _update_visual() -> void:
-	modulate = Color.WHITE if unlocked else Color(0.5, 0.5, 0.5, 0.8)
 
 func _on_mouse_entered() -> void:
 	var status: String = "" if unlocked else " (bloqueado)"

@@ -5,7 +5,7 @@ enum GenerationMode { MANUAL, RHOMBUS, HEXAGON, RANDOM }
 
 @export var level_name: String = "Nivel 1"
 @export var generation_mode: GenerationMode = GenerationMode.RANDOM
-@export var win_conditions: Array[WinCondition] = []   # <-- reemplaza win_length
+@export var win_conditions: Array[WinCondition] = []
 @export var ai_difficulty: AIStrategy.Difficulty = AIStrategy.Difficulty.EASY
 @export var manual_coords: Array[Vector2i] = []
 @export var powerup_count: int = 3

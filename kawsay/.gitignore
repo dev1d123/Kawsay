@@ -1,3 +1,7 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Builds de exportación (se generan desde export_presets.cfg)
+/Export/
+*.zip
